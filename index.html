@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b33">
+  <title>Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skyward home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>skyward</span>
+      </a>
+      <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+      <h1 id="page-title">A little more <span>in the know.</span></h1>
+      <p class="intro-copy">Find the latest conditions for any city around the world.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Search for weather">
+      <form id="weather-form">
+        <label class="field-label" for="city-input">CITY</label>
+        <div class="city-field">
+          <span class="field-icon" aria-hidden="true">⌕</span>
+          <input id="city-input" name="city" type="search" placeholder="Search a city..." autocomplete="address-level2" required>
+        </div>
+        <label class="field-label key-label" for="api-key-input">OPENWEATHERMAP API KEY</label>
+        <div class="key-field">
+          <input id="api-key-input" name="apiKey" type="password" placeholder="Enter your API key" autocomplete="off" required>
+        </div>
+        <button id="search-button" type="submit">
+          <span>Get weather</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p class="key-note">Your API key is used for this search only and is not saved.</p>
+    </section>
+
+    <section id="status" class="status" aria-live="polite" aria-atomic="true">
+      <div id="loading-state" class="message-card" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Checking the skies...</span>
+      </div>
+      <div id="error-state" class="message-card error-card" role="alert" hidden>
+        <span class="error-symbol" aria-hidden="true">!</span>
+        <span id="error-message"></span>
+      </div>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-art" aria-hidden="true">
+          <span class="empty-sun"></span>
+          <span class="empty-cloud cloud-one"></span>
+          <span class="empty-cloud cloud-two"></span>
+        </div>
+        <p>Your forecast starts here.</p>
+        <span>Search for a city to see its current weather.</span>
+      </div>
+    </section>
+
+    <section id="weather-card" class="weather-card" aria-label="Current weather" hidden>
+      <div class="weather-heading">
+        <div>
+          <p class="eyebrow">CURRENT WEATHER</p>
+          <h2 id="location-name"></h2>
+          <p id="weather-description" class="weather-description"></p>
+        </div>
+        <img id="weather-icon" class="weather-icon" alt="">
+      </div>
+
+      <div class="temperature-row">
+        <p id="temperature" class="temperature"></p>
+        <div class="temperature-extra">
+          <span>Feels like <strong id="feels-like"></strong></span>
+          <span id="weather-date"></span>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <article class="detail-tile">
+          <span class="detail-icon humidity-icon" aria-hidden="true">％</span>
+          <div>
+            <p class="detail-label">HUMIDITY</p>
+            <p id="humidity" class="detail-value"></p>
+          </div>
+        </article>
+        <article class="detail-tile">
+          <span class="detail-icon wind-icon" aria-hidden="true">↗</span>
+          <div>
+            <p class="detail-label">WIND SPEED</p>
+            <p id="wind-speed" class="detail-value"></p>
+          </div>
+        </article>
+        <article class="detail-tile">
+          <span class="detail-icon sunrise-icon" aria-hidden="true">↑</span>
+          <div>
+            <p class="detail-label">SUNRISE</p>
+            <p id="sunrise" class="detail-value"></p>
+          </div>
+        </article>
+        <article class="detail-tile">
+          <span class="detail-icon sunset-icon" aria-hidden="true">↓</span>
+          <div>
+            <p class="detail-label">SUNSET</p>
+            <p id="sunset" class="detail-value"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Weather data by <a href="https://openweathermap.org/" target="_blank" rel="noreferrer">OpenWeatherMap</a></span>
+      <span>Made for curious skies <span aria-hidden="true">✦</span></span>
+    </footer>
+  </main>
+</body>
+</html>
